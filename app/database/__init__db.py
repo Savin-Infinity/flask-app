@@ -1,9 +1,10 @@
 import sqlite3
+from app.database.db import get_db_connection
 
 DATABASE = "app/database/users.db"
 
 def init_db():
-    conn = sqlite3.connect(DATABASE)
+    conn = get_db_connection()
 
     conn.execute("""
         CREATE TABLE IF NOT EXISTS users (
@@ -12,7 +13,6 @@ def init_db():
             password TEXT
         )
     """)
-
     conn.commit()
     conn.close()
 

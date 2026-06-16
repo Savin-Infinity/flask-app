@@ -1,5 +1,6 @@
 from flask import Blueprint, render_template, request, redirect, url_for # type: ignore
 from app.database.db import get_db_connection
+from app.database.__init__db import init_db
 
 auth_bp = Blueprint("auth", __name__)
 
@@ -11,6 +12,7 @@ def register():
         password = request.form.get("password")
 
         conn = get_db_connection()
+        init_db()
 
         conn.execute(
             "INSERT INTO users (username, password) VALUES (?, ?)",
